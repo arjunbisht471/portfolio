@@ -1,4 +1,5 @@
 $(document).ready(function(){
+    initProjectCards();
     initNavLink();
 	initSidebar();
 	initSidebarDropdown();
@@ -6,6 +7,45 @@ $(document).ready(function(){
     initCounter();
     initScheduleCount();
 });
+
+function initProjectCards() {
+    let lastProjectTrigger = null;
+    const $modal = $("#crm-modal");
+
+    function openProjectModal(trigger) {
+        lastProjectTrigger = trigger;
+        $modal.addClass("is-open").attr("aria-hidden", "false");
+        $("body").addClass("project-modal-open");
+        $modal.find(".project-modal-close").trigger("focus");
+    }
+
+    function closeProjectModal() {
+        if (!$modal.hasClass("is-open")) return;
+        $modal.removeClass("is-open").attr("aria-hidden", "true");
+        $("body").removeClass("project-modal-open");
+        if (lastProjectTrigger) $(lastProjectTrigger).trigger("focus");
+    }
+
+    $(document).on("click", "[data-project-modal='crm-modal']", function(event) {
+        event.preventDefault();
+        openProjectModal(this);
+    });
+    $(document).on("keydown", ".crm-project", function(event) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openProjectModal(this);
+        }
+    });
+    $(document).on("click", "[data-modal-close]", closeProjectModal);
+    $(document).on("keydown", function(event) {
+        if (event.key === "Escape") closeProjectModal();
+    });
+    $(document).on("click", "[data-crm-view]", function() {
+        $("[data-crm-view]").removeClass("active").attr("aria-selected", "false");
+        $(this).addClass("active").attr("aria-selected", "true");
+        $("#crm-preview-label").text($(this).find("span").text());
+    });
+}
 
 function initNavLink() {
 	const currentUrl = window.location.href;

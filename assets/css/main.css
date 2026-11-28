@@ -2040,9 +2040,35 @@ ul{
     color: #00e4bd;
 }
 
-/* CRM project image card */
+/* CRM project preview modal */
 .portfolio-content-image.crm-project::before{background-image:url('../images/project-01.png')}
-.portfolio-content-image.crm-project{cursor:default}
+.crm-project-title{padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.project-modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+.project-modal.is-open{opacity:1;visibility:visible}
+body.project-modal-open{overflow:hidden}
+.project-modal-backdrop{position:absolute;inset:0;background:rgba(5,8,8,.82);backdrop-filter:blur(10px)}
+.project-modal-panel{width:min(1180px,100%);max-height:min(850px,92vh);overflow:auto;position:relative;display:grid;grid-template-columns:minmax(270px,.72fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);padding:clamp(28px,4vw,58px);border:1px solid rgba(255,255,255,.13);border-radius:24px;color:#f6f8f7;background:linear-gradient(145deg,#171b1a,#0d100f 70%);box-shadow:0 30px 100px rgba(0,0,0,.55);transform:translateY(14px) scale(.99);transition:transform .25s ease}
+.project-modal.is-open .project-modal-panel{transform:translateY(0) scale(1)}
+.project-modal-close{position:absolute;right:18px;top:18px;width:42px;height:42px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:#252a28;color:#fff;font-size:18px;cursor:pointer;z-index:2}
+.project-modal-copy{align-self:center;padding-top:16px}
+.project-modal-kicker{color:#00e4bd;font-size:12px;font-weight:600;letter-spacing:.14em}
+.project-modal-kicker i{margin-right:7px}
+.project-modal-copy h2{margin:18px 0 14px;font-size:clamp(30px,3vw,46px);line-height:1.08;letter-spacing:-.04em;color:#fff}
+.project-modal-copy>p{max-width:390px;color:#b5bfbb;line-height:1.75}
+.project-modal-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.project-modal-tags span{padding:7px 12px;border:1px solid rgba(255,255,255,.15);border-radius:99px;color:#dce4e0;font-size:12px}
+.project-modal-pages{display:grid;gap:8px;margin-top:32px}
+.project-modal-pages button{display:flex;align-items:center;gap:14px;padding:11px 13px;border:1px solid transparent;border-radius:10px;text-align:left;background:transparent;color:#86918c;font:inherit;font-size:12px;cursor:pointer;transition:.2s ease}
+.project-modal-pages button span{color:#c6ceca;font-size:14px}
+.project-modal-pages button:hover,.project-modal-pages button.active{border-color:rgba(0,228,189,.32);background:rgba(0,228,189,.08);color:#00e4bd}
+.project-modal-pages button.active span{color:#fff}
+.project-modal-preview{align-self:center;min-width:0;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#090c0b}
+.project-preview-caption{display:flex;align-items:center;gap:9px;padding:5px 5px 13px;color:#e9efec;font-size:13px}
+.preview-live-dot{width:8px;height:8px;border-radius:50%;background:#00e4bd;box-shadow:0 0 12px #00e4bd}
+.preview-caption-type{margin-left:auto;color:#77817d;font-size:9px;letter-spacing:.12em}
+.project-modal-preview img{display:block;width:100%;height:auto;border-radius:10px}
+@media(max-width:850px){.project-modal-panel{grid-template-columns:1fr;gap:22px;max-height:92vh;padding:30px}.project-modal-copy{padding-top:10px}.project-modal-copy>p{max-width:none}.project-modal-pages{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}.project-modal-pages button{gap:8px;padding:9px}.project-modal-pages button span{font-size:12px}}
+@media(max-width:520px){.project-modal{padding:12px}.project-modal-panel{padding:24px 17px;border-radius:18px}.project-modal-close{right:12px;top:12px;width:36px;height:36px}.project-modal-copy h2{max-width:85%;font-size:30px}.project-modal-pages{grid-template-columns:1fr 1fr}.project-modal-preview{padding:8px}}
 
 .contact-cta-banner .card-cta-rating{
     background: rgba(18,20,20,.62);
